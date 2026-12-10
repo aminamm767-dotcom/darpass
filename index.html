@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="DarPass — le passeport numérique de la maison. Un compte par logement : QR code, coffre de documents, score santé, rappels d'entretien et dossier de revente." />
+<link rel="icon" href="data:," />
+<title>DarPass — Le passeport numérique de la maison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f4f6f5;
+    --surface-2:#ecefec;
+    --ink:#0a2540;
+    --ink-2:#33475c;
+    --muted:#5d6f66;
+    --line:#d9e0dc;
+    --line-strong:#c3cec8;
+    --green:#0a7a5a;
+    --green-dark:#075c44;
+    --green-tint:#e6f2ed;
+    --amber:#9a6a12;
+    --amber-tint:#faf1dc;
+    --red:#a33b2e;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--green-dark)}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.02em;padding:8px 0}
+  .brand-mark{width:30px;height:30px;background:var(--green);border-radius:8px;display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:18px;height:18px}
+  .nav-links{display:flex;gap:4px;margin-left:8px}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--surface);color:var(--ink)}
+  .nav .spacer{flex:1}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--green);color:#fff;text-decoration:none;
+    font-weight:700;font-size:15px;border:0;cursor:pointer;
+    padding:12px 22px;min-height:48px;border-radius:10px;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--green-dark)}
+  .btn.small{min-height:44px;padding:9px 18px;font-size:14.5px}
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:3px solid rgba(10,122,90,.35);outline-offset:2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .rule-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:6px 14px 6px 8px;font-size:13.5px;font-weight:700;color:var(--ink-2);
+    background:var(--surface);
+  }
+  .rule-pill .dot{width:22px;height:22px;border-radius:50%;background:var(--green-tint);display:grid;place-items:center}
+  .rule-pill .dot svg{width:13px;height:13px}
+  h1{
+    font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.025em;
+    font-weight:800;margin:22px 0 18px;color:var(--ink);
+  }
+  h1 .accent{color:var(--green)}
+  .hero-sub{font-size:18px;color:var(--ink-2);margin:0 0 28px;max-width:34em}
+  .hero-cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .hero-note{font-size:14px;color:var(--muted);font-weight:600}
+  .hero-points{list-style:none;margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .hero-points li{display:flex;gap:10px;font-size:15px;color:var(--ink-2);font-weight:600;align-items:flex-start}
+  .hero-points svg{width:18px;height:18px;flex:none;margin-top:2px}
+
+  /* Product mock */
+  .mock{
+    background:#fff;border:1px solid var(--line-strong);border-radius:18px;
+    box-shadow:0 18px 44px rgba(10,37,64,.10);
+    overflow:hidden;
+  }
+  .mock-head{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surface);
+  }
+  .mock-head .addr{font-weight:800;font-size:15px;line-height:1.3}
+  .mock-head .addr small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+  .mock-head .ref{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+  .mock-body{padding:20px;display:grid;gap:18px}
+  .score-row{display:flex;gap:18px;align-items:center}
+  .score-ring{position:relative;width:104px;height:104px;flex:none}
+  .score-ring svg{transform:rotate(-90deg)}
+  .score-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .score-num b{font-size:30px;line-height:1;letter-spacing:-.02em}
+  .score-num span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+  .score-detail{flex:1;min-width:0}
+  .score-detail h3{margin:0 0 8px;font-size:14px;font-weight:800}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 30px;gap:10px;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-2);padding:2.5px 0}
+  .bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .bar-row .val{text-align:right;color:var(--ink)}
+  .mock-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mock-box{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mock-box h4{margin:0 0 10px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .doc-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);padding:5px 0}
+  .doc-line svg{width:15px;height:15px;flex:none}
+  .doc-line .ok{margin-left:auto;font-size:11px;font-weight:800;color:var(--green-dark);background:var(--green-tint);padding:2px 7px;border-radius:99px}
+  .reminder{display:flex;gap:9px;font-size:13px;font-weight:600;color:var(--ink-2);padding:5px 0;align-items:flex-start}
+  .reminder svg{width:15px;height:15px;flex:none;margin-top:2px}
+  .reminder b{color:var(--ink)}
+  .reminder .when{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--amber);background:var(--amber-tint);padding:2px 7px;border-radius:99px;white-space:nowrap}
+  .mock-foot{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 20px;border-top:1px solid var(--line);background:#fff;
+  }
+  .qr-mini{display:grid;grid-template-columns:repeat(9,1fr);gap:1.5px;width:52px;height:52px;flex:none;padding:4px;border:1px solid var(--line-strong);border-radius:6px;background:#fff}
+  .qr-mini i{background:transparent}
+  .qr-mini i.on{background:var(--ink)}
+  .mock-foot p{margin:0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45}
+  .mock-foot p b{color:var(--ink)}
+
+  /* ---------- Fact strip ---------- */
+  .facts{border-bottom:1px solid var(--line);background:var(--surface)}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .fact{padding:26px 24px;border-left:1px solid var(--line)}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+  .fact span{font-size:13.5px;color:var(--muted);font-weight:600}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:76px 0}
+  section.block.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:720px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+  .sec-head p{margin:0;font-size:17px;color:var(--ink-2)}
+
+  /* Problem rows */
+  .problem-list{border-top:1px solid var(--line)}
+  .problem-row{display:grid;grid-template-columns:56px 1fr 1.2fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .problem-row .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;color:var(--green-dark);background:var(--green-tint);width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+  .problem-row h3{margin:4px 0 0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .problem-row p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+  /* Feature rows */
+  .feature-list{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .feature{display:grid;grid-template-columns:64px 1fr 1fr;gap:24px;padding:28px;border-bottom:1px solid var(--line);align-items:start}
+  .feature:last-child{border-bottom:0}
+  .feature .icon{width:46px;height:46px;border-radius:12px;background:var(--green-tint);display:grid;place-items:center}
+  .feature .icon svg{width:23px;height:23px}
+  .feature h3{margin:2px 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .feature .lead{margin:0;color:var(--ink-2);font-size:15px}
+  .feature ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  .feature ul li{display:flex;gap:9px;font-size:14.5px;color:var(--ink-2);font-weight:600;align-items:flex-start}
+  .feature ul li svg{width:16px;height:16px;flex:none;margin-top:3px}
+
+  /* QR band */
+  .qr-band{display:grid;grid-template-columns:auto 1fr 1fr;gap:40px;align-items:center}
+  .qr-card{background:#fff;border:1px solid var(--line-strong);border-radius:16px;padding:22px;text-align:center;width:216px}
+  .qr-big{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;width:168px;height:168px;margin:0 auto 14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .qr-big i{background:transparent}
+  .qr-big i.on{background:var(--ink)}
+  .qr-card p{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .qr-card p b{color:var(--ink);display:block;font-size:13.5px}
+  .qr-band h3{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
+  .qr-band p{color:var(--ink-2);margin:0 0 14px;font-size:15.5px}
+  .access-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .access-list li{display:flex;gap:10px;font-size:15px;font-weight:600;color:var(--ink-2);align-items:flex-start}
+  .access-list svg{width:18px;height:18px;flex:none;margin-top:2px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--green-dark);border:1px solid var(--line-strong);border-radius:99px;padding:4px 11px;display:inline-block;margin-bottom:16px;background:var(--surface)}
+  .step h3{margin:0 0 8px;font-size:18px;font-weight:800}
+  .step p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* Score explainer */
+  .score-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .score-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .score-table caption{text-align:left;font-weight:800;font-size:15px;padding:18px 20px 4px}
+  .score-table th,.score-table td{padding:13px 20px;font-size:14.5px;text-align:left;border-top:1px solid var(--line)}
+  .score-table th{font-weight:700;color:var(--ink-2)}
+  .score-table td.pts{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;white-space:nowrap}
+  .score-table tfoot td{font-weight:800;background:var(--surface)}
+  .score-note{font-size:14px;color:var(--muted);margin:12px 2px 0}
+  .score-copy h3{font-size:20px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+  .score-copy p{color:var(--ink-2);margin:0 0 16px;font-size:15.5px}
+
+  /* Audiences */
+  .aud-list{display:grid;gap:16px}
+  .aud{display:grid;grid-template-columns:220px 1fr;gap:28px;border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff;align-items:start}
+  .aud h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .aud h3 small{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .aud ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+  .aud ul li{display:flex;gap:9px;font-size:14.5px;font-weight:600;color:var(--ink-2);align-items:flex-start}
+  .aud ul li svg{width:16px;height:16px;flex:none;margin-top:3px}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  .faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden}
+  .faq summary{
+    cursor:pointer;font-weight:700;font-size:16px;padding:18px 20px;min-height:52px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .chev{flex:none;width:20px;height:20px;transition:transform .15s ease}
+  .faq details[open ] summary .chev{transform:rotate(180deg)}
+  .faq details p{margin:0;padding:0 20px 18px;color:var(--ink-2);font-size:15px}
+
+  /* Demo / form */
+  .demo{background:var(--ink);color:#fff}
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .demo h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 14px}
+  .demo .demo-copy p{color:#c6d2da;margin:0 0 20px;font-size:16.5px;max-width:32em}
+  .demo-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .demo-points li{display:flex;gap:11px;font-weight:600;font-size:15px;color:#e6edf2;align-items:flex-start}
+  .demo-points svg{width:19px;height:19px;flex:none;margin-top:2px}
+  form.demo-form{background:#fff;color:var(--ink);border-radius:16px;padding:28px;display:grid;gap:16px}
+  .field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    border:1px solid var(--line-strong);border-radius:10px;
+    padding:11px 13px;min-height:48px;background:#fff;
+  }
+  .field textarea{min-height:88px;resize:vertical}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-note{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+  .form-sent{
+    display:none;border:1px solid var(--green);background:var(--green-tint);
+    border-radius:10px;padding:14px 16px;font-size:14.5px;font-weight:600;color:var(--green-dark);
+  }
+  .form-sent.show{display:block}
+
+  /* Footer */
+  footer.site{padding:40px 0 48px;border-top:1px solid var(--line)}
+  .foot{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .foot .brand{padding:0}
+  .foot p{margin:8px 0 0;font-size:13.5px;color:var(--muted);max-width:36em}
+  .foot nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .foot nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14px;padding:10px 10px;min-height:40px;display:inline-flex;align-items:center}
+  .foot nav a:hover{color:var(--ink)}
+  .foot-base{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero{padding:44px 0 56px}
+    .facts-grid{grid-template-columns:1fr 1fr}
+    .fact{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+    .fact:nth-child(-n+2){border-top:0}
+    .feature{grid-template-columns:52px 1fr}
+    .feature ul{grid-column:2}
+    .qr-band{grid-template-columns:1fr;gap:28px}
+    .qr-card{margin:0 auto}
+    .steps{grid-template-columns:1fr}
+    .score-layout{grid-template-columns:1fr;gap:32px}
+    .demo-grid{grid-template-columns:1fr;gap:36px}
+    .aud{grid-template-columns:1fr;gap:16px}
+    .problem-row{grid-template-columns:48px 1fr}
+    .problem-row p{grid-column:2}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .nav{gap:14px}
+    .nav .btn.small{font-size:13.5px;padding:8px 13px;min-height:44px;line-height:1.25;text-align:center}
+    .wrap{padding:0 18px}
+    section.block{padding:56px 0}
+    .mock-cols{grid-template-columns:1fr}
+    .score-row{flex-direction:column;align-items:flex-start}
+    .score-detail{width:100%}
+    .aud ul{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .facts-grid{grid-template-columns:1fr}
+    .fact{border-top:1px solid var(--line)}
+    .fact:first-child{border-top:0}
+    .hero-cta-row .btn{width:100%}
+    form.demo-form{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="DarPass — retour en haut">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="m9.2 15.2 2 2 3.6-3.9"/></svg>
+      </span>
+      DarPass
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#passeport">Le passeport</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="#score">Score santé</a>
+      <a href="#pour-qui">Pour qui</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn small" href="#demonstration">Demander une démonstration</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="rule-pill">
+          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          1 compte = 1 logement
+        </span>
+        <h1>Toute l'histoire de votre maison, dans <span class="accent">un seul passeport</span>.</h1>
+        <p class="hero-sub">DarPass réunit les documents, les travaux, les équipements et l'entretien de votre logement dans un dossier numérique unique, accessible par QR code — et prêt à transmettre le jour de la revente.</p>
+        <div class="hero-cta-row">
+          <a class="btn" href="#demonstration">Demander une démonstration</a>
+          <span class="hero-note">Présentation de 20 minutes, sans engagement.</span>
+        </div>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Fini les plans, factures et garanties éparpillés ou perdus.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Un dossier de revente complet généré en un clic.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Vous décidez qui voit quoi, et pour combien de temps.</li>
+        </ul>
+      </div>
+
+      <!-- Product preview -->
+      <div class="mock" role="img" aria-label="Aperçu du passeport DarPass d'un logement : score santé de 82 sur 100, documents vérifiés et prochains rappels d'entretien.">
+        <div class="mock-head">
+          <div class="addr">Villa Anfa<small>Résidence Les Orangers, Marrakech</small></div>
+          <span class="ref mono">DP-2026-0148</span>
+        </div>
+        <div class="mock-body">
+          <div class="score-row">
+            <div class="score-ring" aria-hidden="true">
+              <svg width="104" height="104" viewBox="0 0 104 104">
+                <circle cx="52" cy="52" r="46" fill="none" stroke="#ecefec" stroke-width="9"/>
+                <circle cx="52" cy="52" r="46" fill="none" stroke="#0a7a5a" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="52"/>
+              </svg>
+              <div class="score-num"><div><b>82</b><span>/ 100</span></div></div>
+            </div>
+            <div class="score-detail">
+              <h3>Score santé du logement</h3>
+              <div class="bar-row"><span>Documents</span><span class="bar"><i style="width:90%"></i></span><span class="val mono">27</span></div>
+              <div class="bar-row"><span>Diagnostics</span><span class="bar"><i style="width:80%"></i></span><span class="val mono">16</span></div>
+              <div class="bar-row"><span>Travaux</span><span class="bar"><i style="width:84%"></i></span><span class="val mono">21</span></div>
+              <div class="bar-row"><span>Équipements</span><span class="bar"><i style="width:73%"></i></span><span class="val mono">11</span></div>
+              <div class="bar-row"><span>Entretien</span><span class="bar"><i style="width:70%"></i></span><span class="val mono">7</span></div>
+            </div>
+          </div>
+          <div class="mock-cols">
+            <div class="mock-box">
+              <h4>Coffre documents</h4>
+              <div class="doc-line"><svg viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Titre foncier<span class="ok">Vérifié</span></div>
+              <div class="doc-line"><svg viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Permis d'habiter<span class="ok">Vérifié</span></div>
+              <div class="doc-line"><svg viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Plans architecte<span class="ok">Vérifié</span></div>
+              <div class="doc-line"><svg viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Garantie décennale<span class="ok">Vérifié</span></div>
+            </div>
+            <div class="mock-box">
+              <h4>Prochains rappels</h4>
+              <div class="reminder"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span><b>Toiture</b> — contrôle avant l'hiver</span><span class="when">Oct.</span></div>
+              <div class="reminder"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span><b>Climatisation</b> — révision avant l'été</span><span class="when">Mai</span></div>
+              <div class="reminder"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span><b>Chauffe-eau</b> — fin de garantie</span><span class="when">3 mois</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-foot">
+          <div class="qr-mini" data-qr="9" aria-hidden="true"></div>
+          <p><b>QR code du logement</b><br />Collé au tableau électrique, il ouvre le passeport aux personnes que vous autorisez.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FACTS ================= -->
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>1 logement</b><span>par compte, avec son propre QR code</span></div>
+      <div class="fact"><b>6 modules</b><span>documents, travaux, équipements, diagnostics, rappels, revente</span></div>
+      <div class="fact"><b>0 – 100</b><span>score santé, recalculé à chaque mise à jour</span></div>
+      <div class="fact"><b>1 clic</b><span>pour générer le dossier de revente complet</span></div>
+    </div>
+  </div>
+
+  <!-- ================= PROBLEM ================= -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Une maison a une histoire. Aujourd'hui, elle est éparpillée.</h2>
+        <p>Titre foncier chez le notaire, plans chez l'architecte, factures dans un tiroir, garanties oubliées. Le jour où vous en avez besoin — travaux, sinistre ou vente — il manque toujours une pièce.</p>
+      </div>
+      <div class="problem-list">
+        <div class="problem-row">
+          <span class="num">01</span>
+          <h3>Des documents introuvables</h3>
+          <p>Permis, plans, contrats et garanties sont dispersés entre plusieurs personnes et plusieurs endroits. Une pièce perdue peut bloquer une vente ou retarder des travaux de plusieurs semaines.</p>
+        </div>
+        <div class="problem-row">
+          <span class="num">02</span>
+          <h3>Un entretien fait de mémoire</h3>
+          <p>Personne ne se souvient de la date d'installation du chauffe-eau ni de la fin de sa garantie. L'entretien se fait en urgence, quand la panne est déjà là — et coûte plus cher.</p>
+        </div>
+        <div class="problem-row">
+          <span class="num">03</span>
+          <h3>Une vente sans preuves</h3>
+          <p>Vous affirmez que la toiture a été refaite et l'étanchéité garantie, mais vous ne pouvez pas le prouver. L'acheteur négocie à l'aveugle, et c'est votre prix qui en paie le coût.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PASSEPORT / FEATURES ================= -->
+  <section class="block alt" id="passeport">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ce que contient le passeport DarPass</h2>
+        <p>Chaque logement dispose de son passeport, créé une fois et alimenté au fil de sa vie. Six modules, un seul endroit.</p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span>
+          <div>
+            <h3>QR code du logement</h3>
+            <p class="lead">Une plaque QR apposée au tableau électrique. Un scan ouvre le passeport — uniquement pour les personnes autorisées.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Accès instantané pour un artisan en intervention</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Historique et consignes visibles sur place</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Code désactivable et remplaçable à tout moment</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.6"/></svg></span>
+          <div>
+            <h3>Coffre de documents</h3>
+            <p class="lead">Tous les documents du logement, classés et retrouvables en quelques secondes, depuis votre téléphone.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Titre foncier, permis de construire et d'habiter, plans</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Contrats, factures, garanties et assurances</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Scan depuis le téléphone, dates lues automatiquement</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5.5 5.5 0 0 0-9.8-3.4L12 6.2l1-1a5.5 5.5 0 0 1 7.8 3.4z" transform="translate(-1.5 1)"/><path d="M12 20.5C7 16.5 3 13.3 3 9.6A4.6 4.6 0 0 1 7.6 5c1.7 0 3.3.9 4.4 2.3C13.1 5.9 14.7 5 16.4 5A4.6 4.6 0 0 1 21 9.6c0 3.7-4 6.9-9 10.9z"/></svg></span>
+          <div>
+            <h3>Score santé 0 – 100</h3>
+            <p class="lead">Un indicateur simple et transparent de l'état du logement, calculé à partir de ses documents, diagnostics, travaux et entretien.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Barème public, identique pour tous les logements</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Recalculé à chaque document ou travaux ajouté</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Montre concrètement ce qui ferait progresser le score</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
+          <div>
+            <h3>Rappels d'entretien</h3>
+            <p class="lead">DarPass surveille les échéances à votre place et vous prévient avant qu'un oubli ne devienne une panne ou une garantie perdue.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Fins de garantie des équipements et de la décennale</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Saisonniers : toiture avant l'hiver, climatisation avant l'été</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Checklist d'entretien annuelle du logement</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span>
+          <div>
+            <h3>Équipements et travaux</h3>
+            <p class="lead">L'historique complet du logement : chaque équipement installé, chaque travaux réalisé, avec dates, intervenants et photos.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Chauffe-eau, climatisation, chaudière, pompe : dates et garanties</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Travaux datés, avec artisan, coût et photos avant / après</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Diagnostics : humidité, fissures, thermique, étanchéité</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075c44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span>
+          <div>
+            <h3>Dossier de revente</h3>
+            <p class="lead">Au moment de vendre, DarPass assemble tout le passeport en un dossier PDF structuré, prêt pour l'acheteur, l'agence et le notaire.</p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Documents, historique et score santé réunis en un fichier</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Des preuves, pas des affirmations, pour défendre votre prix</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Le passeport se transmet au nouvel propriétaire</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QR / ACCESS ================= -->
+  <section class="block">
+    <div class="wrap qr-band">
+      <div class="qr-card">
+        <div class="qr-big" data-qr="15" aria-hidden="true"></div>
+        <p><b>Passeport du logement</b>Réf. DP-2026-0148</p>
+      </div>
+      <div>
+        <h3>Le QR code ouvre la porte. Vous gardez la clé.</h3>
+        <p>Scanner le QR code ne donne pas accès à tout. Chaque personne reçoit un accès temporaire, limité aux seules informations dont elle a besoin : l'artisan voit l'historique technique, l'acheteur le dossier de vente, le locataire les consignes du logement.</p>
+        <p>L'accès expire automatiquement à la date que vous fixez, et vous pouvez le révoquer à tout moment.</p>
+      </div>
+      <ul class="access-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><b>Propriétaire</b>&nbsp;: accès complet et permanent</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>Invités</b>&nbsp;: accès temporaire, périmètre choisi par vous</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 6.6a8 8 0 1 0 0 10.8"/><path d="M3 12h11M11 6l6 6-6 6" transform="rotate(180 10 12)"/></svg><b>Révocation</b>&nbsp;: un lien partagé se coupe en un geste</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><b>Vos données</b>&nbsp;: elles restent les vôtres, traitées selon la loi 09-08</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="block alt" id="fonctionnement">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Opérationnel en trois temps</h2>
+        <p>Le passeport se crée une fois, à l'achat, à la livraison ou à tout moment de la vie du logement. Ensuite, il se remplit au fil de l'eau.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">Étape 1</span>
+          <h3>Créez le passeport</h3>
+          <p>Un compte par logement : adresse, année de construction, surface, nombre de niveaux et caractéristiques du bâti. Le QR code du logement est généré immédiatement.</p>
+        </div>
+        <div class="step">
+          <span class="n">Étape 2</span>
+          <h3>Alimentez-le</h3>
+          <p>Scannez les documents avec votre téléphone, ajoutez les équipements et leurs garanties, consignez chaque travaux. Le score santé se calcule tout seul.</p>
+        </div>
+        <div class="step">
+          <span class="n">Étape 3</span>
+          <h3>Partagez et transmettez</h3>
+          <p>Donnez un accès temporaire à un artisan, un locataire ou un acheteur. Au moment de la vente, générez le dossier complet en un clic et transmettez le passeport.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCORE ================= -->
+  <section class="block" id="score">
+    <div class="wrap score-layout">
+      <div>
+        <table class="score-table">
+          <caption>Barème du score santé DarPass</caption>
+          <thead>
+            <tr><th scope="col">Critère</th><th scope="col" style="text-align:right">Points</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Documents complets et vérifiés</th><td class="pts">30</td></tr>
+            <tr><th scope="row">Diagnostics à jour</th><td class="pts">20</td></tr>
+            <tr><th scope="row">Travaux documentés et récents</th><td class="pts">25</td></tr>
+            <tr><th scope="row">Équipements suivis, garanties connues</th><td class="pts">15</td></tr>
+            <tr><th scope="row">Entretien régulier</th><td class="pts">10</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total</td><td class="pts">100</td></tr>
+          </tfoot>
+        </table>
+        <p class="score-note">Le même barème s'applique à tous les logements, et chaque point gagné ou perdu est expliqué dans le passeport.</p>
+      </div>
+      <div class="score-copy">
+        <h3>Un score qui se lit d'un coup d'œil — et se vérifie en détail</h3>
+        <p>Le score santé n'est pas une note d'opinion. Il est calculé à partir d'éléments factuels présents dans le passeport : un document manquant, un diagnostic expiré ou une garantie inconnue font baisser le score, et DarPass vous dit exactement quoi compléter pour le relever.</p>
+        <p>Pour un acheteur ou une agence, c'est un résumé fiable de l'état administratif et technique du logement. Pour vous, c'est un plan d'action : les prochains points à gagner sont aussi les prochains risques à écarter.</p>
+        <a class="btn" href="#demonstration">Demander une démonstration</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIENCES ================= -->
+  <section class="block alt" id="pour-qui">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Conçu pour les trois métiers du logement</h2>
+        <p>Le même passeport, trois usages : protéger son bien, livrer avec professionnalisme, vendre avec des preuves.</p>
+      </div>
+      <div class="aud-list">
+        <div class="aud">
+          <h3>Propriétaires<small>Pour ne plus jamais perdre une pièce de votre maison, et vendre un jour au juste prix.</small></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Documents et garanties retrouvés en quelques secondes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Rappels avant chaque échéance importante</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Accès temporaire pour la famille, le locataire ou l'artisan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Dossier de revente prêt le jour où vous décidez de vendre</li>
+          </ul>
+        </div>
+        <div class="aud">
+          <h3>Promoteurs<small>Pour livrer chaque logement avec un passeport déjà rempli — un argument de sérieux que l'acquéreur garde des années.</small></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Passeport pré-rempli à la livraison : plans, garanties, notices</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Transfert propre au propriétaire lors de la remise des clés</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Moins de demandes SAV égarées, un historique dès le premier jour</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Un différenciateur concret face aux programmes concurrents</li>
+          </ul>
+        </div>
+        <div class="aud">
+          <h3>Agences immobilières<small>Pour instruire un dossier de vente complet dès le mandat, et répondre aux questions des acheteurs sans délai.</small></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Dossier vendeur complet dès la prise de mandat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Score santé et historique à l'appui de l'estimation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Partage maîtrisé avec acheteurs sérieux et notaire</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Moins d'allers-retours, des ventes mieux documentées</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Pourquoi un compte par logement, et non par personne ?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Parce que les documents, les travaux et les garanties appartiennent à la maison, pas à son occupant du moment. Le passeport suit le logement toute sa vie : quand la maison change de propriétaire, le passeport se transmet avec elle, avec tout son historique.</p>
+        </details>
+        <details>
+          <summary>Que se passe-t-il si quelqu'un scanne le QR code sans autorisation ?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Il ne voit rien de confidentiel. Le scan affiche uniquement une page d'identification du logement et un moyen de demander l'accès. Les documents, l'historique et les diagnostics ne s'ouvrent qu'avec un accès que vous avez accordé, pour une durée que vous avez fixée.</p>
+        </details>
+        <details>
+          <summary>Comment le score santé est-il calculé ?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Sur 100 points : 30 pour les documents, 20 pour les diagnostics, 25 pour les travaux documentés, 15 pour le suivi des équipements et 10 pour l'entretien régulier. Le barème est le même pour tous, et le détail du calcul est visible dans le passeport.</p>
+        </details>
+        <details>
+          <summary>Je vends ma maison : que reçoit l'acheteur ?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>D'abord un dossier de revente en PDF, généré en un clic, qui réunit documents, historique des travaux, équipements et score santé. Après la vente, le passeport lui-même lui est transmis : il reprend le logement avec tout son historique, et devient le nouveau titulaire du compte.</p>
+        </details>
+        <details>
+          <summary>Mes données sont-elles protégées ?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#5d6f66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Oui. Les données du passeport appartiennent au propriétaire du logement. Elles ne sont visibles que par les personnes qu'il autorise, elles ne sont ni vendues ni partagées à des fins publicitaires, et leur traitement respecte la loi marocaine 09-08 relative à la protection des données personnelles.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEMO ================= -->
+  <section class="block demo" id="demonstration">
+    <div class="wrap demo-grid">
+      <div class="demo-copy">
+        <h2>Voyez DarPass sur un vrai logement, en 20 minutes.</h2>
+        <p>Nous vous montrons un passeport complet — documents, score santé, rappels et dossier de revente — et nous répondons à vos questions sur votre cas : un bien, un programme ou un portefeuille de mandats.</p>
+        <ul class="demo-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#7fc9ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Démonstration en visioconférence ou à Marrakech</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#7fc9ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Adaptée à votre profil : propriétaire, promoteur ou agence</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#7fc9ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Sans engagement — vous repartez avec une vision claire du produit</li>
+        </ul>
+      </div>
+      <form class="demo-form" id="demoForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Nom complet</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Votre nom" />
+          </div>
+          <div class="field">
+            <label for="f-type">Vous êtes</label>
+            <select id="f-type" name="type" required>
+              <option value="Propriétaire">Propriétaire</option>
+              <option value="Promoteur">Promoteur</option>
+              <option value="Agence immobilière">Agence immobilière</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-contact">Téléphone ou e-mail</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="email" required placeholder="06 … ou vous@exemple.ma" />
+          </div>
+          <div class="field">
+            <label for="f-city">Ville</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Marrakech, Casablanca…" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg">Votre besoin (optionnel)</label>
+          <textarea id="f-msg" name="message" placeholder="Ex. : un programme de 24 logements à livrer au printemps, ou la revente d'une villa."></textarea>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Demander une démonstration</button>
+        <p class="form-note">En envoyant, votre application e-mail s'ouvre avec la demande pré-remplie, adressée à l'équipe DarPass. Aucune donnée n'est conservée par cette page.</p>
+        <div class="form-sent" id="formSent" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="m9.2 15.2 2 2 3.6-3.9"/></svg>
+          </span>
+          DarPass
+        </a>
+        <p>Le passeport numérique de la maison. Un compte par logement : documents, travaux, équipements, rappels et dossier de revente, réunis et transmissibles.</p>
+      </div>
+      <nav aria-label="Navigation de pied de page">
+        <a href="#passeport">Le passeport</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#score">Score santé</a>
+        <a href="#pour-qui">Pour qui</a>
+        <a href="#demonstration">Demander une démonstration</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>DarPass — Maroc</span>
+      <span>Données traitées conformément à la loi 09-08.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Decorative QR-style matrices (illustration, deterministic pattern) */
+  function drawQR(el){
+    var n = parseInt(el.getAttribute("data-qr"), 10) || 15;
+    var seed = 1234567;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var html = "";
+    var zones = [[0,0],[n-5,0],[0,n-5]];
+    for (var y = 0; y < n; y++){
+      for (var x = 0; x < n; x++){
+        var on = null;
+        for (var z = 0; z < zones.length; z++){
+          var zx = zones[z][0], zy = zones[z][1];
+          if (x >= zx && x < zx+5 && y >= zy && y < zy+5){
+            var dx = x - zx, dy = y - zy;
+            /* Finder square: filled border, hollow ring, filled centre */
+            on = (dx === 0 || dx === 4 || dy === 0 || dy === 4) || (dx === 2 && dy === 2);
+            break;
+          }
+        }
+        if (on === null) on = rnd() > 0.52;
+        html += '<i class="' + (on ? "on" : "") + '"></i>';
+      }
+    }
+    el.innerHTML = html;
+  }
+  var qrs = document.querySelectorAll("[data-qr]");
+  for (var i = 0; i < qrs.length; i++) drawQR(qrs[i]);
+
+  /* Demo form -> mailto (no server, nothing stored) */
+  var form = document.getElementById("demoForm");
+  var sent = document.getElementById("formSent");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var contact = document.getElementById("f-contact").value.trim();
+    var type = document.getElementById("f-type").value;
+    var city = document.getElementById("f-city").value.trim();
+    var msg = document.getElementById("f-msg").value.trim();
+    if (!name || !contact){
+      sent.textContent = "Merci d'indiquer votre nom et un téléphone ou un e-mail pour que nous puissions vous recontacter.";
+      sent.classList.add("show");
+      ( !name ? document.getElementById("f-name") : document.getElementById("f-contact") ).focus();
+      return;
+    }
+    var lines = [
+      "Bonjour l'équipe DarPass,",
+      "",
+      "Je souhaite une démonstration de DarPass.",
+      "",
+      "Nom : " + name,
+      "Profil : " + type,
+      "Contact : " + contact
+    ];
+    if (city) lines.push("Ville : " + city);
+    if (msg) lines.push("", "Besoin : " + msg);
+    var href = "mailto:contact@darpass.ma"
+      + "?subject=" + encodeURIComponent("Demande de démonstration DarPass — " + name)
+      + "&body=" + encodeURIComponent(lines.join("\n"));
+    sent.textContent = "Votre messagerie va s'ouvrir avec la demande pré-remplie. Il ne reste qu'à l'envoyer — nous revenons vers vous sous un jour ouvré.";
+    sent.classList.add("show");
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
